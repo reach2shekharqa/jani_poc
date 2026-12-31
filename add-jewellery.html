@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#35261e" />
+    <meta name="description" content="Add a jewellery item to the Aurum demo inventory." />
+    <title>Add New Jewellery | Aurum Jewellery</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="add-jewellery.css" />
+    <script src="localization.js" defer></script>
+    <script src="dashboard.js" defer></script>
+    <script src="add-jewellery.js" defer></script>
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-brand-row">
+          <a class="dashboard-brand" href="dashboard.html" aria-label="Aurum Jewellery dashboard">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="brand-mark__stone"></span>
+            </span>
+            <span class="brand-name">Aurum Jewellery</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="side-nav" aria-label="Workspace">
+          <a class="nav-link" href="dashboard.html">
+            <span class="nav-icon" aria-hidden="true">&#9638;</span>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="dashboard.html#inventory">
+            <span class="nav-icon" aria-hidden="true">&#9671;</span>
+            <span>Inventory</span>
+          </a>
+          <a class="nav-link is-active" href="add-jewellery.html" aria-current="page">
+            <span class="nav-icon nav-icon--plus" aria-hidden="true">+</span>
+            <span>Add Jewellery</span>
+          </a>
+          <a class="nav-link" href="dashboard.html#reports">
+            <span class="nav-icon" aria-hidden="true">&#9636;</span>
+            <span>Reports</span>
+          </a>
+          <a class="nav-link" href="dashboard.html#settings">
+            <span class="nav-icon" aria-hidden="true">&#9881;</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="sidebar-note-mark" aria-hidden="true">&#10022;</span>
+            <span>Fine jewellery,<br />thoughtfully managed</span>
+          </div>
+          <button class="nav-link logout-link" id="logout-button" type="button">
+            <span class="nav-icon" aria-hidden="true">&#8599;</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <button
+        class="sidebar-backdrop"
+        id="sidebar-backdrop"
+        type="button"
+        aria-label="Close navigation"
+        hidden
+      ></button>
+
+      <div class="dashboard-main">
+        <header class="topbar">
+          <div class="topbar-heading">
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+            <div>
+              <p class="topbar-eyebrow">AURUM <span>/</span> INVENTORY</p>
+              <h1 id="page-title">Add New Jewellery</h1>
+            </div>
+          </div>
+
+          <div class="topbar-account">
+            <p class="welcome-copy">Welcome back,<br /><strong id="welcome-username">admin@aurum.com</strong></p>
+            <span class="profile-avatar" id="profile-avatar" aria-hidden="true">A</span>
+            <div class="profile-details">
+              <span class="profile-username" id="profile-username">admin@aurum.com</span>
+              <span class="profile-role">Shop manager</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-content add-jewellery-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <a href="dashboard.html#inventory">Inventory</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Add Jewellery</span>
+          </nav>
+
+          <div class="form-page-heading">
+            <div>
+              <p class="section-kicker">NEW INVENTORY RECORD</p>
+              <h2>Jewellery details</h2>
+              <p class="form-page-intro">Capture the details of a new piece for your store catalogue.</p>
+            </div>
+            <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+          </div>
+
+          <form class="jewellery-form" id="jewellery-form" novalidate>
+            <div class="form-columns">
+              <div class="form-column">
+                <section class="form-section" aria-labelledby="basic-heading">
+                  <div class="form-section-heading">
+                    <span class="section-number" aria-hidden="true">01</span>
+                    <div>
+                      <p class="section-kicker">BASIC INFORMATION</p>
+                      <h3 id="basic-heading">Identify this piece</h3>
+                    </div>
+                  </div>
+                  <div class="field-grid">
+                    <div class="form-field field-span-two">
+                      <label for="jewellery-name">Jewellery Name <span class="required-mark" aria-hidden="true">*</span></label>
+                      <input id="jewellery-name" name="name" type="text" maxlength="120" autocomplete="off" required aria-describedby="jewellery-name-error" />
+                      <p class="field-error" id="jewellery-name-error"></p>
+                    </div>
+                    <div class="form-field field-span-two">
+                      <label for="sku">Item ID / SKU <span class="required-mark" aria-hidden="true">*</span></label>
+                      <input id="sku" name="sku" type="text" maxlength="64" autocomplete="off" required aria-describedby="sku-error" />
+                      <p class="field-error" id="sku-error"></p>
+                    </div>
+                    <div class="form-field">
+                      <label for="category">Category</label>
+                      <select id="category" name="category">
+                        <option value="Gold" selected>Gold</option>
+                        <option value="Silver">Silver</option>
+                        <option value="Diamond">Diamond</option>
+                        <option value="Platinum">Platinum</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="jewellery-type">Jewellery Type</label>
+                      <select id="jewellery-type" name="jewelleryType">
+                        <option value="Ring" selected>Ring</option>
+                        <option value="Necklace">Necklace</option>
+                        <option value="Bracelet">Bracelet</option>
+                        <option value="Earrings">Earrings</option>
+                        <option value="Bangles">Bangles</option>
+                        <option value="Chain">Chain</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="form-section" aria-labelledby="specifications-heading">
+                  <div class="form-section-heading">
+                    <span class="section-number" aria-hidden="true">02</span>
+                    <div>
+                      <p class="section-kicker">JEWELLERY SPECIFICATIONS</p>
+                      <h3 id="specifications-heading">Materials &amp; measurements</h3>
+                    </div>
+                  </div>
+                  <div class="field-grid">
+                    <div class="form-field field-span-two">
+                      <label for="purity">Purity</label>
+                      <select id="purity" name="purity">
+                        <option value="999">999</option>
+                        <option value="916" selected>916</option>
+                        <option value="875">875</option>
+                        <option value="750">750</option>
+                        <option value="585">585</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="gross-weight">Gross Weight</label>
+                      <div class="input-with-unit"><input id="gross-weight" name="grossWeight" type="number" min="0" step="any" inputmode="decimal" data-numeric aria-describedby="gross-weight-error" /><span>g</span></div>
+                      <p class="field-error" id="gross-weight-error"></p>
+                    </div>
+                    <div class="form-field">
+                      <label for="net-weight">Net Weight</label>
+                      <div class="input-with-unit"><input id="net-weight" name="netWeight" type="number" min="0" step="any" inputmode="decimal" data-numeric aria-describedby="net-weight-error" /><span>g</span></div>
+                      <p class="field-error" id="net-weight-error"></p>
+                    </div>
+                    <div class="form-field field-span-two">
+                      <label for="stone-weight">Stone Weight</label>
+                      <div class="input-with-unit"><input id="stone-weight" name="stoneWeight" type="number" min="0" step="any" inputmode="decimal" data-numeric aria-describedby="stone-weight-error" /><span>ct</span></div>
+                      <p class="field-error" id="stone-weight-error"></p>
+                    </div>
+                    <div class="form-field field-span-two">
+                      <label for="description">Description</label>
+                      <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Craftsmanship, stone details, or other notes"></textarea>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="form-column">
+                <section class="form-section" aria-labelledby="pricing-heading">
+                  <div class="form-section-heading">
+                    <span class="section-number" aria-hidden="true">03</span>
+                    <div>
+                      <p class="section-kicker">PRICING DETAILS</p>
+                      <h3 id="pricing-heading">Price components</h3>
+                    </div>
+                  </div>
+                  <div class="field-grid">
+                    <div class="form-field">
+                      <label for="metal-rate">Metal Rate</label>
+                      <div class="input-with-unit input-with-currency"><span data-currency-label></span><input id="metal-rate" name="metalRate" type="number" min="0" step="0.01" inputmode="decimal" data-numeric aria-describedby="metal-rate-error" /></div>
+                      <p class="field-error" id="metal-rate-error"></p>
+                    </div>
+                    <div class="form-field">
+                      <label for="making-charges">Making Charges</label>
+                      <div class="input-with-unit input-with-currency"><span data-currency-label></span><input id="making-charges" name="makingCharges" type="number" min="0" step="0.01" inputmode="decimal" data-numeric aria-describedby="making-charges-error" /></div>
+                      <p class="field-error" id="making-charges-error"></p>
+                    </div>
+                    <div class="form-field">
+                      <label for="stone-charges">Stone Charges</label>
+                      <div class="input-with-unit input-with-currency"><span data-currency-label></span><input id="stone-charges" name="stoneCharges" type="number" min="0" step="0.01" inputmode="decimal" data-numeric aria-describedby="stone-charges-error" /></div>
+                      <p class="field-error" id="stone-charges-error"></p>
+                    </div>
+                    <div class="form-field">
+                      <label for="other-charges">Other Charges</label>
+                      <div class="input-with-unit input-with-currency"><span data-currency-label></span><input id="other-charges" name="otherCharges" type="number" min="0" step="0.01" inputmode="decimal" data-numeric aria-describedby="other-charges-error" /></div>
+                      <p class="field-error" id="other-charges-error"></p>
+                    </div>
+                    <div class="form-field field-span-two">
+                      <label for="selling-price">Selling Price</label>
+                      <div class="input-with-unit input-with-currency"><span data-currency-label></span><input id="selling-price" name="sellingPrice" type="number" min="0" step="0.01" inputmode="decimal" data-numeric aria-describedby="selling-price-error" /></div>
+                      <p class="field-error" id="selling-price-error"></p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="form-section" aria-labelledby="stock-heading">
+                  <div class="form-section-heading">
+                    <span class="section-number" aria-hidden="true">04</span>
+                    <div>
+                      <p class="section-kicker">STOCK DETAILS</p>
+                      <h3 id="stock-heading">Availability</h3>
+                    </div>
+                  </div>
+                  <div class="field-grid">
+                    <div class="form-field">
+                      <label for="quantity">Quantity <span class="required-mark" aria-hidden="true">*</span></label>
+                      <input id="quantity" name="quantity" type="number" min="0" step="1" inputmode="numeric" required data-numeric aria-describedby="quantity-error" />
+                      <p class="field-error" id="quantity-error"></p>
+                    </div>
+                    <div class="form-field">
+                      <label for="stock-status">Stock Status</label>
+                      <select id="stock-status" name="stockStatus">
+                        <option value="In Stock" selected>In Stock</option>
+                        <option value="Low Stock">Low Stock</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                      </select>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="form-section image-section" aria-labelledby="image-heading">
+                  <div class="form-section-heading">
+                    <span class="section-number" aria-hidden="true">05</span>
+                    <div>
+                      <p class="section-kicker">IMAGE</p>
+                      <h3 id="image-heading">Piece photograph</h3>
+                    </div>
+                  </div>
+                  <div class="image-preview-area">
+                    <div class="image-empty-state" id="image-empty-state">
+                      <span class="empty-diamond" aria-hidden="true">&#9671;</span>
+                      <p>Preview will appear here</p>
+                    </div>
+                    <div class="image-preview" id="image-preview" hidden>
+                      <img id="image-preview-img" alt="Selected jewellery image" />
+                      <button class="remove-image-button" id="remove-image-button" type="button">Remove image</button>
+                    </div>
+                  </div>
+                  <div class="image-controls">
+                    <label class="upload-button" for="image-input">
+                      <span aria-hidden="true">+</span> Choose image
+                      <input class="file-input" id="image-input" name="image" type="file" accept="image/*" />
+                    </label>
+                    <p class="image-hint" id="image-file-name">Optional · JPG, PNG, or WebP · up to 1 MB</p>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button class="cancel-button" id="cancel-button" type="button">Cancel</button>
+                <button class="save-button" type="submit">Save Jewellery <span aria-hidden="true">&#8594;</span></button>
+              </div>
+            </div>
+          </form>
+
+          <footer class="dashboard-footer">
+            <span>&copy; 2026 Aurum Jewellery</span>
+            <span>Sample data for demonstration only</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

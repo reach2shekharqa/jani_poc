@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f0e7" />
+    <meta
+      name="description"
+      content="Sign in to Aurum Jewellery inventory management."
+    />
+    <title>Sign In | Aurum Jewellery</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="login-layout">
+      <section class="brand-panel" aria-labelledby="brand-name">
+        <a class="brand-lockup" href="#" aria-label="Aurum Jewellery home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-mark__stone"></span>
+          </span>
+          <span class="brand-name" id="brand-name">Aurum Jewellery</span>
+        </a>
+
+        <div class="brand-story">
+          <p class="eyebrow">A more considered way to manage</p>
+          <h1>Every detail,<br />beautifully in hand.</h1>
+          <p class="brand-copy">
+            Your collections, stock, and daily operations, all in one quiet,
+            clear place.
+          </p>
+        </div>
+
+        <div class="brand-caption" aria-hidden="true">
+          <span class="caption-rule"></span>
+          <span>Made for the art of fine jewellery</span>
+        </div>
+        <div class="ambient-ring ambient-ring--one" aria-hidden="true"></div>
+        <div class="ambient-ring ambient-ring--two" aria-hidden="true"></div>
+      </section>
+
+      <section class="form-panel" aria-labelledby="welcome-title">
+        <div class="login-card">
+          <div class="mobile-brand" aria-hidden="true">
+            <span class="brand-mark"><span class="brand-mark__stone"></span></span>
+            <span class="brand-name">Aurum Jewellery</span>
+          </div>
+
+          <div class="form-heading">
+            <p class="eyebrow">Your workspace awaits</p>
+            <h2 id="welcome-title">Welcome back</h2>
+            <p class="form-intro">Sign in to continue to your account.</p>
+          </div>
+
+          <p class="demo-notice">
+            <span class="demo-indicator" aria-hidden="true"></span>
+            Demo mode <span class="notice-divider">·</span> Authentication is not connected
+          </p>
+
+          <form id="login-form" novalidate>
+            <div class="field-group">
+              <label for="username">Email / Username</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                placeholder="name@yourstore.com"
+                aria-describedby="username-error"
+                required
+              />
+              <p class="field-error" id="username-error"></p>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="password">Password</label>
+                <a class="text-link forgot-link" href="#forgot-password" id="forgot-link">
+                  Forgot password?
+                </a>
+              </div>
+              <div class="password-wrap">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  aria-describedby="password-error"
+                  required
+                />
+                <button
+                  class="visibility-toggle"
+                  id="visibility-toggle"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </button>
+              </div>
+              <p class="field-error" id="password-error"></p>
+            </div>
+
+            <div class="form-options">
+              <label class="remember-option" for="remember-me">
+                <input id="remember-me" name="remember-me" type="checkbox" />
+                <span class="custom-check" aria-hidden="true"></span>
+                <span>Remember me</span>
+              </label>
+            </div>
+
+            <button class="sign-in-button" type="submit">
+              <span>Sign In</span>
+              <span class="button-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="card-footer">
+            <span class="footer-diamond" aria-hidden="true">✦</span>
+            <span>Demo only. No credentials are saved.</span>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>&copy; 2026 Aurum Jewellery</span>
+          <span class="footer-separator" aria-hidden="true">·</span>
+          <span>Inventory, with intention.</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

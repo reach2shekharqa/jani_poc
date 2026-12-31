@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#35261e" />
+    <meta
+      name="description"
+      content="Aurum Jewellery inventory overview and sample stock summary."
+    />
+    <title>Dashboard | Aurum Jewellery</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="localization.js" defer></script>
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-brand-row">
+          <a class="dashboard-brand" href="dashboard.html" aria-label="Aurum Jewellery dashboard">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="brand-mark__stone"></span>
+            </span>
+            <span class="brand-name">Aurum Jewellery</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="side-nav" aria-label="Workspace">
+          <a class="nav-link is-active" href="#dashboard" data-view="dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">&#9638;</span>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#inventory" data-view="inventory">
+            <span class="nav-icon" aria-hidden="true">&#9671;</span>
+            <span>Inventory</span>
+          </a>
+          <a class="nav-link" href="add-jewellery.html">
+            <span class="nav-icon nav-icon--plus" aria-hidden="true">+</span>
+            <span>Add Jewellery</span>
+          </a>
+          <a class="nav-link" href="#reports" data-view="reports">
+            <span class="nav-icon" aria-hidden="true">&#9636;</span>
+            <span>Reports</span>
+          </a>
+          <a class="nav-link" href="#settings" data-view="settings">
+            <span class="nav-icon" aria-hidden="true">&#9881;</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="sidebar-note-mark" aria-hidden="true">&#10022;</span>
+            <span>Fine jewellery,<br />thoughtfully managed</span>
+          </div>
+          <button class="nav-link logout-link" id="logout-button" type="button">
+            <span class="nav-icon" aria-hidden="true">&#8599;</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <button
+        class="sidebar-backdrop"
+        id="sidebar-backdrop"
+        type="button"
+        aria-label="Close navigation"
+        hidden
+      ></button>
+
+      <div class="dashboard-main">
+        <header class="topbar">
+          <div class="topbar-heading">
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+            <div>
+              <p class="topbar-eyebrow">AURUM <span>/</span> OVERVIEW</p>
+              <h1 id="page-title">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-account">
+            <p class="welcome-copy">Welcome back,<br /><strong id="welcome-username">admin@aurum.com</strong></p>
+            <span class="profile-avatar" id="profile-avatar" aria-hidden="true">A</span>
+            <div class="profile-details">
+              <span class="profile-username" id="profile-username">admin@aurum.com</span>
+              <span class="profile-role">Shop manager</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <section class="dashboard-view" id="dashboard-view" aria-labelledby="overview-heading">
+            <div class="overview-heading">
+              <div>
+                <p class="section-kicker">YOUR STORE, AT A GLANCE</p>
+                <h2 id="overview-heading">Good to see you again</h2>
+              </div>
+              <span class="overview-tag"><span class="overview-tag-dot" aria-hidden="true"></span> Sample overview</span>
+            </div>
+
+            <section class="summary-grid" aria-label="Inventory summary">
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <p class="summary-label">Total Jewellery Items</p>
+                  <span class="summary-icon" aria-hidden="true">&#9671;</span>
+                </div>
+                <p class="summary-value">248</p>
+                <p class="summary-caption">Across all collections</p>
+              </article>
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <p class="summary-label">Total Gold Weight</p>
+                  <span class="summary-icon" aria-hidden="true">&#10022;</span>
+                </div>
+                <p class="summary-value">3.5 <span>kg</span></p>
+                <p class="summary-caption">Combined gold weight</p>
+              </article>
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <p class="summary-label">Total Inventory Value</p>
+                  <span class="summary-icon" aria-hidden="true">RM</span>
+                </div>
+                <p class="summary-value summary-value--currency" data-currency-value="245000"></p>
+                <p class="summary-caption">Estimated retail value</p>
+              </article>
+              <article class="summary-card summary-card--attention">
+                <div class="summary-card-top">
+                  <p class="summary-label">Low Stock Items</p>
+                  <span class="summary-icon" aria-hidden="true">&#33;</span>
+                </div>
+                <p class="summary-value">8</p>
+                <p class="summary-caption">At reorder threshold</p>
+              </article>
+            </section>
+
+            <section class="quick-actions" aria-labelledby="quick-actions-heading">
+              <div class="section-heading-row">
+                <div>
+                  <p class="section-kicker">KEEP THINGS MOVING</p>
+                  <h2 id="quick-actions-heading">Quick actions</h2>
+                </div>
+              </div>
+              <div class="actions-grid">
+                <a class="action-button" href="add-jewellery.html">
+                  <span class="action-icon action-icon--plus" aria-hidden="true">+</span>
+                  <span class="action-copy"><strong>Add Jewellery</strong><small>Start a new item record</small></span>
+                  <span class="action-arrow" aria-hidden="true">&#8594;</span>
+                </a>
+                <button class="action-button" type="button" data-view="inventory">
+                  <span class="action-icon" aria-hidden="true">&#9671;</span>
+                  <span class="action-copy"><strong>View Inventory</strong><small>Browse your collections</small></span>
+                  <span class="action-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+                <button class="action-button" type="button" data-view="reports">
+                  <span class="action-icon" aria-hidden="true">&#9636;</span>
+                  <span class="action-copy"><strong>View Reports</strong><small>Explore business summaries</small></span>
+                  <span class="action-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="inventory-section" aria-labelledby="inventory-heading">
+              <div class="section-heading-row inventory-heading-row">
+                <div>
+                  <p class="section-kicker">RECENTLY CATALOGUED</p>
+                  <h2 id="inventory-heading">Recent inventory</h2>
+                </div>
+                <button class="text-action" type="button" data-view="inventory">
+                  View inventory <span aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
+
+              <div class="table-frame">
+                <div class="table-scroll" tabindex="0" aria-label="Recent jewellery inventory table">
+                  <table>
+                    <caption class="visually-hidden">Four sample jewellery inventory records</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Item ID</th>
+                        <th scope="col">Jewellery Name</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Weight</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col" class="price-column">Price</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="item-id">AU-1024</td>
+                        <td class="item-name">Temple gold necklace</td>
+                        <td><span class="category-label">Necklaces</span></td>
+                        <td>86.4 g</td>
+                        <td>2</td>
+                        <td class="price-column" data-currency-value="24850"></td>
+                      </tr>
+                      <tr>
+                        <td class="item-id">AU-1041</td>
+                        <td class="item-name">Antique gold bangles</td>
+                        <td><span class="category-label">Bangles</span></td>
+                        <td>42.8 g</td>
+                        <td>4</td>
+                        <td class="price-column" data-currency-value="11200"></td>
+                      </tr>
+                      <tr>
+                        <td class="item-id">AU-1073</td>
+                        <td class="item-name">Diamond stud earrings</td>
+                        <td><span class="category-label">Earrings</span></td>
+                        <td>8.2 g</td>
+                        <td>6</td>
+                        <td class="price-column" data-currency-value="8650"></td>
+                      </tr>
+                      <tr>
+                        <td class="item-id">AU-1092</td>
+                        <td class="item-name">Kundan cocktail ring</td>
+                        <td><span class="category-label">Rings</span></td>
+                        <td>12.6 g</td>
+                        <td>1</td>
+                        <td class="price-column" data-currency-value="4250"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note">Inventory shown is illustrative demo data.</p>
+              </div>
+            </section>
+          </section>
+
+          <section class="placeholder-view" id="placeholder-view" aria-labelledby="placeholder-title" hidden>
+            <div class="placeholder-mark" aria-hidden="true"><span>&#9671;</span></div>
+            <p class="section-kicker">AURUM WORKSPACE</p>
+            <h2 id="placeholder-title">Coming soon</h2>
+            <p class="placeholder-copy" id="placeholder-copy"></p>
+            <button class="return-button" type="button" data-view="dashboard">
+              <span aria-hidden="true">&#8592;</span> Return to dashboard
+            </button>
+          </section>
+
+          <footer class="dashboard-footer">
+            <span>&copy; 2026 Aurum Jewellery</span>
+            <span>Sample data for demonstration only</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
