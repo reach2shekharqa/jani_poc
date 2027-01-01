@@ -17,7 +17,7 @@
     window.localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(records));
   }
 
-  window.aurumInventoryStorage = Object.freeze({
+  window.janiInventoryStorage = Object.freeze({
     key: INVENTORY_STORAGE_KEY,
     readRecords,
     writeRecords,

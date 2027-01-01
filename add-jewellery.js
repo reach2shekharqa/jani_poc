@@ -4,7 +4,7 @@ initializeJewelleryForm();
 
 function initializeJewelleryForm() {
   document.querySelectorAll("[data-currency-label]").forEach((label) => {
-    label.textContent = window.aurumLocalization.currencyLabel;
+    label.textContent = window.janiLocalization.currencyLabel;
   });
 
   const form = document.querySelector("#jewellery-form");
@@ -164,7 +164,7 @@ function initializeJewelleryForm() {
 
     let savedRecords;
     try {
-      savedRecords = window.aurumInventoryStorage.readRecords();
+      savedRecords = window.janiInventoryStorage.readRecords();
     } catch {
       setStatus("Saved inventory is unavailable in this browser. No record was added.", "error");
       return;
@@ -204,7 +204,7 @@ function initializeJewelleryForm() {
 
     try {
       savedRecords.push(record);
-      window.aurumInventoryStorage.writeRecords(savedRecords);
+      window.janiInventoryStorage.writeRecords(savedRecords);
     } catch {
       setStatus("The item could not be saved. Browser storage may be full.", "error");
       return;

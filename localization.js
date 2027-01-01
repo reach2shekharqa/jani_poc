@@ -15,7 +15,7 @@
     throw new Error("The Malaysian Ringgit currency label is unavailable.");
   }
 
-  window.aurumLocalization = Object.freeze({
+  window.janiLocalization = Object.freeze({
     country: "MY",
     currency,
     currencyLabel: currencyPart.value,

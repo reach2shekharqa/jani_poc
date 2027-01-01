@@ -1,4 +1,4 @@
-const DEMO_SESSION_KEY = "aurumDemoUser";
+const DEMO_SESSION_KEY = "janiDemoUser";
 
 // A valid demo session is required before any dashboard content is initialized.
 let loggedInUsername = null;
@@ -11,7 +11,7 @@ try {
 if (!loggedInUsername) {
   window.location.replace("index.html");
 } else {
-  window.aurumDemoUser = loggedInUsername;
+  window.janiDemoUser = loggedInUsername;
   initializeDashboard(loggedInUsername);
 }
 
@@ -31,7 +31,7 @@ function initializeDashboard(username) {
   const navigationLinks = document.querySelectorAll(".nav-link[data-view]");
   const viewControls = document.querySelectorAll("[data-view]");
   const mobileLayout = window.matchMedia("(max-width: 760px)");
-  const numberFormatter = new Intl.NumberFormat(window.aurumLocalization.locale, {
+  const numberFormatter = new Intl.NumberFormat(window.janiLocalization.locale, {
     maximumFractionDigits: 2,
   });
 
@@ -64,7 +64,7 @@ function initializeDashboard(username) {
       { text: weight === null ? "—" : `${numberFormatter.format(weight)} g` },
       { text: numberFormatter.format(toFiniteNumber(record.quantity) ?? 0) },
       {
-        text: price === null ? "—" : window.aurumLocalization.formatCurrency(price),
+        text: price === null ? "—" : window.janiLocalization.formatCurrency(price),
         className: "price-column",
       },
     ];
@@ -101,7 +101,7 @@ function initializeDashboard(username) {
 
     let records;
     try {
-      records = window.aurumInventoryStorage.readRecords();
+      records = window.janiInventoryStorage.readRecords();
     } catch {
       inventoryFeedback.textContent =
         "Saved inventory could not be read. Check this browser's local storage and try again.";
@@ -136,7 +136,7 @@ function initializeDashboard(username) {
     document.querySelector("#total-item-count").textContent = numberFormatter.format(records.length);
     document.querySelector("#total-stock-quantity").textContent = numberFormatter.format(totalStock);
     document.querySelector("#total-inventory-value").textContent =
-      window.aurumLocalization.formatCurrency(totalValue);
+      window.janiLocalization.formatCurrency(totalValue);
     document.querySelector("#low-stock-count").textContent = numberFormatter.format(lowStockCount);
 
     renderInventoryRows(
@@ -227,7 +227,7 @@ function initializeDashboard(username) {
   refreshInventory();
   window.addEventListener("pageshow", refreshInventory);
   window.addEventListener("storage", (event) => {
-    if (event.key === window.aurumInventoryStorage.key || event.key === null) {
+    if (event.key === window.janiInventoryStorage.key || event.key === null) {
       refreshInventory();
     }
   });
@@ -258,7 +258,7 @@ function initializeDashboard(username) {
   logoutButton.addEventListener("click", () => {
     // Remove only the demo identity; no password is stored in the session.
     window.sessionStorage.removeItem(DEMO_SESSION_KEY);
-    window.aurumDemoUser = null;
+    window.janiDemoUser = null;
     window.location.replace("index.html");
   });
 }
