@@ -6,11 +6,12 @@
     <meta name="theme-color" content="#35261e" />
     <meta
       name="description"
-      content="Aurum Jewellery inventory overview and sample stock summary."
+      content="Aurum Jewellery inventory overview and saved stock summary."
     />
     <title>Dashboard | Aurum Jewellery</title>
     <link rel="stylesheet" href="dashboard.css" />
     <script src="localization.js" defer></script>
+    <script src="inventory-storage.js" defer></script>
     <script src="dashboard.js" defer></script>
   </head>
   <body class="dashboard-body">
@@ -102,13 +103,14 @@
         </header>
 
         <main class="dashboard-content">
+          <p class="inventory-feedback" id="inventory-feedback" role="alert" hidden></p>
           <section class="dashboard-view" id="dashboard-view" aria-labelledby="overview-heading">
             <div class="overview-heading">
               <div>
                 <p class="section-kicker">YOUR STORE, AT A GLANCE</p>
                 <h2 id="overview-heading">Good to see you again</h2>
               </div>
-              <span class="overview-tag"><span class="overview-tag-dot" aria-hidden="true"></span> Sample overview</span>
+              <span class="overview-tag"><span class="overview-tag-dot" aria-hidden="true"></span> Local inventory</span>
             </div>
 
             <section class="summary-grid" aria-label="Inventory summary">
@@ -117,32 +119,32 @@
                   <p class="summary-label">Total Jewellery Items</p>
                   <span class="summary-icon" aria-hidden="true">&#9671;</span>
                 </div>
-                <p class="summary-value">248</p>
-                <p class="summary-caption">Across all collections</p>
+                <p class="summary-value" id="total-item-count">0</p>
+                <p class="summary-caption">Saved inventory records</p>
               </article>
               <article class="summary-card">
                 <div class="summary-card-top">
-                  <p class="summary-label">Total Gold Weight</p>
+                  <p class="summary-label">Total Stock Quantity</p>
                   <span class="summary-icon" aria-hidden="true">&#10022;</span>
                 </div>
-                <p class="summary-value">3.5 <span>kg</span></p>
-                <p class="summary-caption">Combined gold weight</p>
+                <p class="summary-value" id="total-stock-quantity">0</p>
+                <p class="summary-caption">Pieces currently recorded</p>
               </article>
               <article class="summary-card">
                 <div class="summary-card-top">
                   <p class="summary-label">Total Inventory Value</p>
                   <span class="summary-icon" aria-hidden="true">RM</span>
                 </div>
-                <p class="summary-value summary-value--currency" data-currency-value="245000"></p>
-                <p class="summary-caption">Estimated retail value</p>
+                <p class="summary-value summary-value--currency" id="total-inventory-value"></p>
+                <p class="summary-caption">Selling price × quantity</p>
               </article>
               <article class="summary-card summary-card--attention">
                 <div class="summary-card-top">
                   <p class="summary-label">Low Stock Items</p>
                   <span class="summary-icon" aria-hidden="true">&#33;</span>
                 </div>
-                <p class="summary-value">8</p>
-                <p class="summary-caption">At reorder threshold</p>
+                <p class="summary-value" id="low-stock-count">0</p>
+                <p class="summary-caption">Marked as low stock</p>
               </article>
             </section>
 
@@ -186,7 +188,7 @@
               <div class="table-frame">
                 <div class="table-scroll" tabindex="0" aria-label="Recent jewellery inventory table">
                   <table>
-                    <caption class="visually-hidden">Four sample jewellery inventory records</caption>
+                    <caption class="visually-hidden">Recent saved jewellery inventory records</caption>
                     <thead>
                       <tr>
                         <th scope="col">Item ID</th>
@@ -197,45 +199,51 @@
                         <th scope="col" class="price-column">Price</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr>
-                        <td class="item-id">AU-1024</td>
-                        <td class="item-name">Temple gold necklace</td>
-                        <td><span class="category-label">Necklaces</span></td>
-                        <td>86.4 g</td>
-                        <td>2</td>
-                        <td class="price-column" data-currency-value="24850"></td>
-                      </tr>
-                      <tr>
-                        <td class="item-id">AU-1041</td>
-                        <td class="item-name">Antique gold bangles</td>
-                        <td><span class="category-label">Bangles</span></td>
-                        <td>42.8 g</td>
-                        <td>4</td>
-                        <td class="price-column" data-currency-value="11200"></td>
-                      </tr>
-                      <tr>
-                        <td class="item-id">AU-1073</td>
-                        <td class="item-name">Diamond stud earrings</td>
-                        <td><span class="category-label">Earrings</span></td>
-                        <td>8.2 g</td>
-                        <td>6</td>
-                        <td class="price-column" data-currency-value="8650"></td>
-                      </tr>
-                      <tr>
-                        <td class="item-id">AU-1092</td>
-                        <td class="item-name">Kundan cocktail ring</td>
-                        <td><span class="category-label">Rings</span></td>
-                        <td>12.6 g</td>
-                        <td>1</td>
-                        <td class="price-column" data-currency-value="4250"></td>
-                      </tr>
-                    </tbody>
+                    <tbody id="recent-inventory-body"></tbody>
                   </table>
                 </div>
-                <p class="table-note">Inventory shown is illustrative demo data.</p>
+                <div class="inventory-empty-state" id="recent-inventory-empty" hidden>
+                  <span class="empty-diamond" aria-hidden="true">&#9671;</span>
+                  <p>No jewellery has been added yet.</p>
+                  <a class="text-action" href="add-jewellery.html">Add your first item <span aria-hidden="true">&#8594;</span></a>
+                </div>
+                <p class="table-note" id="recent-inventory-note">Showing your most recently added items.</p>
               </div>
             </section>
+          </section>
+
+          <section class="inventory-view" id="inventory-view" aria-labelledby="inventory-view-heading" hidden>
+            <div class="section-heading-row inventory-view-heading">
+              <div>
+                <p class="section-kicker">YOUR SAVED RECORDS</p>
+                <h2 id="inventory-view-heading">Jewellery inventory</h2>
+              </div>
+              <a class="text-action" href="add-jewellery.html">+ Add jewellery</a>
+            </div>
+            <div class="table-frame">
+              <div class="table-scroll" tabindex="0" aria-label="All saved jewellery inventory table">
+                <table>
+                  <caption class="visually-hidden">All saved jewellery inventory records</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Item ID</th>
+                      <th scope="col">Jewellery Name</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Weight</th>
+                      <th scope="col">Quantity</th>
+                      <th scope="col" class="price-column">Price</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-list-body"></tbody>
+                </table>
+              </div>
+              <div class="inventory-empty-state" id="inventory-list-empty" hidden>
+                <span class="empty-diamond" aria-hidden="true">&#9671;</span>
+                <p>Your inventory is empty.</p>
+                <a class="text-action" href="add-jewellery.html">Add your first item <span aria-hidden="true">&#8594;</span></a>
+              </div>
+              <p class="table-note" id="inventory-list-note">Inventory is saved in this browser.</p>
+            </div>
           </section>
 
           <section class="placeholder-view" id="placeholder-view" aria-labelledby="placeholder-title" hidden>
@@ -250,7 +258,7 @@
 
           <footer class="dashboard-footer">
             <span>&copy; 2026 Aurum Jewellery</span>
-            <span>Sample data for demonstration only</span>
+            <span>Inventory saved locally in this browser</span>
           </footer>
         </main>
       </div>

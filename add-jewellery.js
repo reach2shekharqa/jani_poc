@@ -1,9 +1,6 @@
-const INVENTORY_STORAGE_KEY = "aurumJewelleryInventory";
 const MAX_IMAGE_SIZE_BYTES = 1024 * 1024;
 
-if (window.aurumDemoUser) {
-  initializeJewelleryForm();
-}
+initializeJewelleryForm();
 
 function initializeJewelleryForm() {
   document.querySelectorAll("[data-currency-label]").forEach((label) => {
@@ -79,15 +76,6 @@ function initializeJewelleryForm() {
     });
 
     return firstInvalidInput;
-  }
-
-  function readSavedRecords() {
-    const savedData = window.localStorage.getItem(INVENTORY_STORAGE_KEY);
-    const records = savedData ? JSON.parse(savedData) : [];
-    if (!Array.isArray(records)) {
-      throw new TypeError("Saved inventory must be a list.");
-    }
-    return records;
   }
 
   function clearSelectedImage() {
@@ -176,7 +164,7 @@ function initializeJewelleryForm() {
 
     let savedRecords;
     try {
-      savedRecords = readSavedRecords();
+      savedRecords = window.aurumInventoryStorage.readRecords();
     } catch {
       setStatus("Saved inventory is unavailable in this browser. No record was added.", "error");
       return;
@@ -216,7 +204,7 @@ function initializeJewelleryForm() {
 
     try {
       savedRecords.push(record);
-      window.localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(savedRecords));
+      window.aurumInventoryStorage.writeRecords(savedRecords);
     } catch {
       setStatus("The item could not be saved. Browser storage may be full.", "error");
       return;
